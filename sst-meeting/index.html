@@ -43,7 +43,7 @@ h3{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute
 .tabs button{border-radius:8px}
 </style></head><body>
 <header><h1>Calibration meeting</h1><span class="tabs"><button id="tab-posts" class="on">All 20 posts</button> <button id="tab-rules">Rules to decide</button></span><span id="nav"></span><span style="flex:1"></span><button id="toggle">Show all labels</button></header>
-<section id="gate"><h2 style="margin-top:0">Calibration meeting</h2><p>The 20 trial posts. Labels stay hidden until you open them. Enter the meeting password.</p>
+<section id="gate"><h2 style="margin-top:0">Calibration meeting</h2><p>The trial posts on which our labels differ, and the rules to decide. Labels stay hidden until you open them.</p>
 <input id="pw" type="password" autocomplete="off"><div id="err" style="color:#b4541a;min-height:1.4em"></div><button id="go" class="on">Open</button></section>
 <main><div id="list"></div><div id="rules" style="display:none"></div></main>
 <script>
@@ -55,11 +55,11 @@ function dec(enc,pw){const k=CryptoJS.PBKDF2(pw,CryptoJS.enc.Base64.parse(enc.sa
  const d=CryptoJS.AES.decrypt({ciphertext:CryptoJS.enc.Base64.parse(enc.ciphertext)},k,{iv:CryptoJS.enc.Base64.parse(enc.iv),mode:CryptoJS.mode.CBC,padding:CryptoJS.pad.Pkcs7});return JSON.parse(d.toString(CryptoJS.enc.Utf8))}
 async function open(){try{const enc=await(await fetch('data/meeting.encrypted',{cache:'no-store'})).json();const d=dec(enc,$('#pw').value);items=d.items;topics=d.topics}catch(e){$('#err').textContent='Wrong password, or the data could not be loaded.';return}
  $('#gate').style.display='none';$('main').style.display='block';render();renderRules()}
-function render(){ items.sort((a,b)=>a.id<b.id?-1:1); $('#list').innerHTML=items.map(x=>{
+function render(){ $('#tab-posts').textContent='Posts where we differ ('+items.length+')'; $('#list').innerHTML=items.map(x=>{
  const tgt=x.target, set=tgt?tgt.replace(' (proposed)','').split(' or '):null;
  const labs=Object.entries(x.labels).map(([w,v],i)=>`<div class="lab ${set&&!set.includes(v)?'diff':''} ${i>=4?'sep':''}"><div class="who">${w}</div><div class="v">${v}</div></div>`).join('');
  const notes=Object.entries(x.notes).map(([w,n])=>`<div class="note"><b>${w} note:</b> ${esc(n)}</div>`).join('');
- return `<div class="card"><span style="color:var(--muted)">${x.id} \u00b7 ${x.body.split(/\s+/).length} words</span><h2>${esc(x.title)}</h2>
+ return `<div class="card"><span style="color:var(--muted)">${x.seq} of ${items.length} \u00b7 ${x.id} \u00b7 ${x.body.split(/\s+/).length} words</span><h2>${esc(x.title)}</h2>
  <div class="post">${esc(x.body)}</div>
  <details class="rev"><summary>Labels and discussion</summary><div class="${x.status}" style="border-left:0;margin-top:8px"><span class="badge">${NAMES[x.status]}</span>
  <div style="margin-top:6px"><b>${esc(x.head)}</b>${tgt?` <span class="target">Draft rules give: ${esc(tgt)}</span>`:''}</div>
