@@ -69,7 +69,7 @@
 
 <section id="gate">
   <h2 style="margin-top:0">Support-type coding of opening posts</h2>
-  <p>174 opening posts from an online asthma community. Enter the password you were given and your initials. Your codes are saved in this browser as you go; export them as a CSV when you finish.</p>
+  <p>200 opening posts from an online asthma community. Enter the password you were given and your initials. Your codes are saved in this browser as you go; export them as a CSV when you finish.</p>
   <label for="pw">Password</label><input id="pw" type="password" autocomplete="off">
   <label for="ini">Your initials</label><input id="ini" type="text" maxlength="6" placeholder="e.g. HEW">
   <div class="err" id="gate-err"></div>
@@ -333,7 +333,7 @@
 (function () {
   const $ = (s) => document.querySelector(s);
   let posts = [], idx = 0, who = '', store = {};
-  const key = () => 'sstcoding_' + who;
+  const key = () => 'sstcoding_v1_' + who;
   const RULES = {
     Seeking: '<b>Decide in order.</b><ol style="margin:4px 0 0;padding-left:18px"><li><b>Informational question?</b> Facts, advice or others\u2019 experience, including \u201chas anyone else\u2026\u201d about a thing or a situation, and a generic \u201cany advice?\u201d. A question to people who have used something counts, whatever is asked of them.</li><li><b>Emotional component?</b> Any one of: a validation question about a feeling (\u201cdoes anyone else feel\u2026\u201d, \u201cam I overreacting\u201d); a request for reassurance or encouragement; a first-person feeling statement, mild or strong (\u201cI\u2019m a bit nervous\u201d, \u201cI\u2019m so fed up\u201d, \u201ccan\u2019t cope\u201d, \u201crant\u201d). Not: bodily states (exhausted, breathless), \u201cpuzzled\u201d, \u201cmy other concern is\u201d.</li><li>Both = Both. Informational only = Informational. No informational question = Emotional.</li></ol>',
     Providing: '<b>Decide in order.</b><ol style="margin:4px 0 0;padding-left:18px"><li><b>Practical content?</b> Something a reader could learn from or act on, including announcements, campaigns and petitions.</li><li><b>Support addressed to readers?</b> Comfort or encouragement as real content. Not: \u201cSorry to hear that\u201d, \u201cHope this helps\u201d, \u201cBest wishes\u201d, \u201cKeep well\u201d, or emotion in the poster\u2019s own story.</li><li>Both = Both. Practical only = Informational. No practical content = Emotional.</li></ol>'
