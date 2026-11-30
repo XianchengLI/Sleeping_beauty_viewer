@@ -91,7 +91,7 @@
         <label class="opt"><input type="radio" name="intent" value="Seeking"><span><b>Seeking.</b> <span class="d">Wants to obtain something from others: information, advice, experiences, comfort.</span></span></label>
         <label class="opt"><input type="radio" name="intent" value="Providing"><span><b>Providing.</b> <span class="d">Wants to give something to others: information, advice, resources, emotional support.</span></span></label>
         <label class="opt"><input type="radio" name="intent" value="None"><span><b>None.</b> <span class="d">Neither seeks nor provides support: update, greeting, thanks, casual talk.</span></span></label>
-        <div class="d" style="margin:6px 8px 0;font-size:14px;color:var(--muted)"><b>Go by signals.</b> A request (question, advice or reassurance request; closers like "Thoughts?" do not count) makes it Seeking. Written for others (tips, advice, comfort, announcements, campaigns) makes it Providing. Both: is the sharing 80% or more and complete without the question? Providing; otherwise Seeking. <b>Own story with no request:</b> Seeking only with a first-person feeling statement ("I'm so fed up", "I can't cope", "sorry for the rant"); otherwise None. Tired, exhausted, breathless are bodily states, not feelings.</div>
+        <div class="d" style="margin:6px 8px 0;font-size:14px;color:var(--muted)"><b>Go by signals.</b> A request (question, advice or reassurance request; closers like "Thoughts?" do not count) makes it Seeking. Written for others (tips, advice, comfort, announcements, campaigns, petitions) makes it Providing. Both: is the sharing 80% or more and complete without the question? Providing; otherwise Seeking. <b>Own story with no request:</b> Seeking only with a first-person feeling statement ("I'm so fed up", "I can't cope", "sorry for the rant"); otherwise None. Tired, exhausted, breathless are bodily states, not feelings.</div>
       </fieldset>
       <fieldset id="fs-type" hidden>
         <legend>Step 2. Type of support <span id="type-who"></span></legend>
@@ -103,8 +103,7 @@
       <fieldset id="fs-none" hidden>
         <legend>Step 3. Check before confirming None</legend>
         <div class="rules">Go back to Step 1 if the post contains a request, is written for others, or is an account of the poster's own events with a first-person feeling statement. Otherwise choose below.</div>
-        <label class="opt"><input type="radio" name="none_check" value="COM"><span><b>COM (companionship).</b> <span class="d">Greeting, introduction, thanks, update, good news, casual talk, or an account of events without a feeling statement.</span></span></label>
-        <label class="opt"><input type="radio" name="none_check" value="Ambiguous"><span><b>Ambiguous.</b> <span class="d">Fragment without context, near-empty, spam, garbled, bare link.</span></span></label>
+        <div class="d" style="margin:6px 8px 0;font-size:14px;color:var(--muted)">Confirmed None is recorded as <b>COM</b> (companionship): greeting, introduction, thanks, update, good news, casual talk, or an account of events without a feeling statement. If a post cannot be read at all, say so in the notes.</div>
       </fieldset>
       <fieldset id="fs-secondary" hidden>
         <legend>Optional. Secondary intent</legend>
@@ -230,8 +229,8 @@
 <td>Information about something external; no "you" needed</td>
 </tr>
 <tr>
-<td>"Our petition has 22,000 signatures. Please sign and spread the word."</td>
-<td>A campaign addressed to the community</td>
+<td>"The committee has recommended an age-based approach to the next vaccinations. We think this is unacceptable. Our <strong>petition</strong> has 22,000 signatures: please sign and spread the word."</td>
+<td>A petition or campaign addressed to the community is Providing, whoever posts it; asking readers to sign is not seeking support</td>
 </tr>
 <tr>
 <td>"Someone asked yesterday how I log peak flow after my reliever. I wait 20 minutes, then record it. Thought I'd share."</td>
@@ -293,7 +292,7 @@
 </tr>
 </tbody>
 </table>
-<h2>None, COM</h2>
+<h2>None (recorded as COM)</h2>
 <table>
 <thead>
 <tr>
@@ -327,21 +326,6 @@
 <td>An update; "fingers crossed" is not a feeling statement</td>
 </tr>
 </tbody>
-</table>
-<h2>None, Ambiguous</h2>
-<table>
-<thead>
-<tr>
-<th>Post</th>
-<th>Why</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>"Sharon 49"</td>
-<td>A fragment; no intent can be read</td>
-</tr>
-</tbody>
 </table><p style="margin-top:18px"><a href="quickref.html" target="_blank">Rules on one page</a> &nbsp;&middot;&nbsp; <a href="guide.html" target="_blank">Full guide</a></p>
 </div></div>
 
@@ -352,7 +336,7 @@
   const key = () => 'sstcoding_pilot2_' + who;
   const RULES = {
     Seeking: '<b>Decide in order.</b><ol style="margin:4px 0 0;padding-left:18px"><li><b>Informational question?</b> Facts, advice or others\u2019 experience, including \u201chas anyone else\u2026\u201d about a thing or a situation, and a generic \u201cany advice?\u201d. A question to people who have used something counts, whatever is asked of them.</li><li><b>Emotional component?</b> Any one of: a validation question about a feeling (\u201cdoes anyone else feel\u2026\u201d, \u201cam I overreacting\u201d); a request for reassurance or encouragement; a first-person feeling statement, mild or strong (\u201cI\u2019m a bit nervous\u201d, \u201cI\u2019m so fed up\u201d, \u201ccan\u2019t cope\u201d, \u201crant\u201d). Not: bodily states (exhausted, breathless), \u201cpuzzled\u201d, \u201cmy other concern is\u201d.</li><li>Both = Both. Informational only = Informational. No informational question = Emotional.</li></ol>',
-    Providing: '<b>Decide in order.</b><ol style="margin:4px 0 0;padding-left:18px"><li><b>Practical content?</b> Something a reader could learn from or act on, including announcements and campaigns.</li><li><b>Support addressed to readers?</b> Comfort or encouragement as real content. Not: \u201cSorry to hear that\u201d, \u201cHope this helps\u201d, \u201cBest wishes\u201d, \u201cKeep well\u201d, or emotion in the poster\u2019s own story.</li><li>Both = Both. Practical only = Informational. No practical content = Emotional.</li></ol>'
+    Providing: '<b>Decide in order.</b><ol style="margin:4px 0 0;padding-left:18px"><li><b>Practical content?</b> Something a reader could learn from or act on, including announcements, campaigns and petitions.</li><li><b>Support addressed to readers?</b> Comfort or encouragement as real content. Not: \u201cSorry to hear that\u201d, \u201cHope this helps\u201d, \u201cBest wishes\u201d, \u201cKeep well\u201d, or emotion in the poster\u2019s own story.</li><li>Both = Both. Practical only = Informational. No practical content = Emotional.</li></ol>'
   };
   const DESC = {
     Seeking: { who: '(what does the poster need?)', info: 'Facts, advice, practical guidance, others’ experiences to learn from. Would a factual answer satisfy the need?', emo: 'Comfort, reassurance, validation, understanding. Would empathy or “you’re not alone” satisfy the primary need?' },
@@ -405,7 +389,6 @@
     const s = store[p.id] || {};
     if (s.intent) f.intent.value = s.intent;
     if (s.type) f.type.value = s.type;
-    if (s.none_check) f.none_check.value = s.none_check;
     f.secondary.checked = !!s.secondary;
     f.notes.value = s.notes || '';
     if (!s.opened_at) { store[p.id] = Object.assign({}, s, { opened_at: new Date().toISOString() }); persist(); }
@@ -423,7 +406,7 @@
     return {
       intent: it,
       type: sp ? f.type.value : '',
-      none_check: it === 'None' ? f.none_check.value : '',
+      none_check: it === 'None' ? 'COM' : '',
       secondary: sp && f.secondary.checked ? (it === 'Seeking' ? 'Providing' : 'Seeking') : '',
       notes: f.notes.value.trim()
     };
@@ -441,7 +424,7 @@
     if (!touched(r)) return false;
     store[p.id] = Object.assign({}, store[p.id] || {}, r, { saved_at: new Date().toISOString() }); persist();
     paint(idx, r);
-    if (!silent) $('#saved').textContent = complete(r) ? 'Saved.' : 'Saved (incomplete: the type, or the Step 3 choice, is still missing).';
+    if (!silent) $('#saved').textContent = complete(r) ? 'Saved.' : 'Saved (incomplete: the type is still missing).';
     progress();
     return complete(r);
   }
