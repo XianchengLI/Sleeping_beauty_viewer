@@ -61,7 +61,7 @@
   <span class="pill" id="who"></span>
   <span class="pill" id="progress"></span>
   <span class="spacer"></span>
-  <button id="btn-guide">Coding guide</button>
+  <button id="btn-guide">Examples</button>
   <button id="btn-export" title="Download your codes as a CSV file">Export CSV</button>
   <button id="btn-import" title="Restore codes from a CSV exported earlier">Import CSV</button>
   <input id="file-import" type="file" accept=".csv,text/csv" style="display:none">
@@ -83,7 +83,7 @@
   </nav>
   <article id="thread"></article>
   <aside>
-    <div class="rules"><b>Code what the poster is trying to do</b>, not how good the post is. Decide the primary purpose first, then the type. The full rules are under <b>Coding guide</b> in the header.</div>
+    <div class="rules"><b>Code what the poster is trying to do</b>, not how good the post is. Decide the primary purpose first, then the type. Examples for every label are under <b>Examples</b> in the header.</div>
     <form id="form" onsubmit="return false">
       <div class="rules" style="background:#eef6ef;border-color:#cfe5d3"><b>How to use this page.</b> Choose the options that fit the post; the rules next to them are all you need. Add a note whenever you are unsure. Everything saves as you go. When all posts are green, press <b>Export CSV</b> in the header and send the file.</div>
       <fieldset>
@@ -125,91 +125,224 @@
 
 <div id="guide"><div class="panel"><button class="close" id="btn-guide-close">Close and start coding</button>
 <p style="color:var(--muted);font-size:14px">The full coding guide. The rules you need while coding are repeated next to the answer options; come here when a case needs more detail or an example.</p>
-<h1>Support-type coding: quick reference</h1>
-<p>Label by the signals in the text. Same rules as the full guide (version 1).</p>
-<h2>Step 1. Intent</h2>
+<h1>Examples by label</h1>
+<p>The rules are next to the options. Find the label you are hesitating over and compare.</p>
+<h2>Seeking, Informational (SIS)</h2>
 <table>
 <thead>
 <tr>
-<th>If the post...</th>
-<th>Intent</th>
+<th>Post</th>
+<th>Why</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>makes a request (question; asks for advice, experience, reassurance)</td>
-<td><strong>Seeking</strong></td>
+<td>"My peak flow dropped from 450 to 350 this week. Is this concerning? Should I contact my GP?"</td>
+<td>Questions about facts</td>
 </tr>
 <tr>
-<td>is written for others (tips, advice, comfort to readers, announcement, campaign, information about something external)</td>
-<td><strong>Providing</strong></td>
+<td>"Mepolizumab - thoughts?"</td>
+<td>The whole post is the question</td>
 </tr>
 <tr>
-<td>does both: sharing is 80%+ and complete without the question</td>
-<td><strong>Providing</strong>, otherwise <strong>Seeking</strong></td>
+<td>"Has anyone else had a cough that lingers for weeks after every cold?"</td>
+<td>"Anyone else" about a symptom</td>
 </tr>
 <tr>
-<td>is the poster's own account with no request, <strong>with</strong> a feeling statement</td>
-<td><strong>Seeking</strong></td>
+<td>"Puzzled about stepping up my preventer. My other concern is my age. Any suggestions of questions to ask the nurse?"</td>
+<td>"Puzzled", "my other concern" are not feeling statements</td>
 </tr>
 <tr>
-<td>is the poster's own account with no request, <strong>without</strong> one; greeting, thanks, update</td>
-<td><strong>None</strong></td>
+<td>"Newly diagnosed, three inhalers and none work, breathing is exhausting. Any advice until my appointment?"</td>
+<td>A bodily state, not a feeling</td>
+</tr>
+<tr>
+<td>"Diagnosed last month, GP put me on Ventolin, it helps sometimes. Has anyone else found it inconsistent? Should I ask for something stronger?"</td>
+<td>The background leads up to the questions</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Feeling statement</strong> = "I'm" + emotion word, even mild ("a bit nervous", "worried", "so fed up"); "can't cope", "don't know what else to do"; "sorry for the rant".
-<strong>Not</strong>: tired, exhausted, breathless · puzzled, confused, shocked · "my other concern is..." · sorry, emoji, "fingers crossed", "glad to find this site".</p>
-<p><strong>Not a request</strong>: "Thoughts?", "Anyone else?", "Let me know what you think", "Have you tried X?".</p>
-<h2>Step 2. Type</h2>
+<h2>Seeking, Both (SIS + SES)</h2>
 <table>
 <thead>
 <tr>
-<th>Seeking</th>
-<th>Yes when</th>
+<th>Post</th>
+<th>Why</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Informational question?</td>
-<td>facts, advice, others' experience · "has anyone been on X / in a similar situation?" (whatever is asked of them) · "any advice?"</td>
+<td>"Has anyone been on Nucala? How have you found it? I know it sounds silly but I'm a bit nervous beginning it all."</td>
+<td>Questions about the treatment + a mild feeling statement</td>
 </tr>
 <tr>
-<td>Emotional component?</td>
-<td>"does anyone else feel...?", "am I overreacting?" · asks for reassurance or encouragement · a feeling statement</td>
+<td>"Accepted for IL5 therapy. Anybody else been on this who can give me some encouragement?"</td>
+<td>A question to people who have used it + a request for encouragement</td>
+</tr>
+<tr>
+<td>"My consultant can't see me till June. I am so fed up and don't know what else to do. Sorry for the rant, but has anyone been in a similar situation?"</td>
+<td>A situation question + feeling statements</td>
+</tr>
+<tr>
+<td>"I'm really scared about starting biologics. What side effects should I expect?"</td>
+<td>A factual question + a feeling statement</td>
 </tr>
 </tbody>
 </table>
+<h2>Seeking, Emotional (SES)</h2>
 <table>
 <thead>
 <tr>
-<th>Providing</th>
-<th>Yes when</th>
+<th>Post</th>
+<th>Why</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Practical content?</td>
-<td>something a reader can learn from or act on, including announcements and campaigns</td>
+<td>"Does anyone else feel like their life revolves around asthma?"</td>
+<td>The question is about a feeling</td>
 </tr>
 <tr>
-<td>Support addressed to readers?</td>
-<td>comfort or encouragement as real content. <strong>Not</strong>: "Sorry to hear that", "Hope this helps", "Best wishes", "Keep well"; emotion in the poster's own story</td>
+<td>"Anyone else feel exhausted? Work won't change my shifts and everything is taking too much effort."</td>
+<td>A question about a feeling, no request for advice</td>
+</tr>
+<tr>
+<td>"My asthma has been terrible and the medications aren't helping. I'm so fed up, I don't know what to do anymore."</td>
+<td>No question; the feeling statement is the implied request</td>
+</tr>
+<tr>
+<td>"Diagnosed last month and I'm absolutely terrified. I don't know how to live with this."</td>
+<td>No question; feeling statement</td>
 </tr>
 </tbody>
 </table>
-<p>First yes, second no = <strong>Informational</strong> · both yes = <strong>Both</strong> · first no = <strong>Emotional</strong></p>
-<h2>Step 3. None</h2>
-<p><strong>COM</strong>: greeting, introduction, thanks, update, good news, casual talk, account of events without a feeling statement. <strong>Ambiguous</strong>: fragment, garbled, spam, bare link.</p>
-<h2>Settled at the meeting</h2>
-<ul>
-<li>Thanks, introductions and calm updates are COM, even if they mention a treatment.</li>
-<li>No question and no feeling statement: COM, even if the events sound worrying.</li>
-<li>"Anybody else been on this who can give me some encouragement?" is Both.</li>
-<li>"I'm a bit nervous" counts; "puzzled" and "my other concern" do not.</li>
-<li>Petitions, campaigns and plain announcements are Providing, Informational.</li>
-<li>A warm closing line does not make a post emotional support.</li>
-</ul><p style="margin-top:18px"><a href="guide.html" target="_blank">Open the full guide with examples</a></p>
+<h2>Providing, Informational (PIS)</h2>
+<table>
+<thead>
+<tr>
+<th>Post</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Shielding in Scotland extended to 31 July. From 18 June we can go outside for exercise."</td>
+<td>Information about something external; no "you" needed</td>
+</tr>
+<tr>
+<td>"Our petition has 22,000 signatures. Please sign and spread the word."</td>
+<td>A campaign addressed to the community</td>
+</tr>
+<tr>
+<td>"Someone asked yesterday how I log peak flow after my reliever. I wait 20 minutes, then record it. Thought I'd share."</td>
+<td>A method shared in answer to a question</td>
+</tr>
+<tr>
+<td>"I've been on Fostair for 3 months and it really helped. The key is to rinse your mouth after. Let me know if you have questions!"</td>
+<td>The closing phrase is not a request</td>
+</tr>
+<tr>
+<td>"I switched to a spacer last year and my technique is much better. Hope it works for you :)"</td>
+<td>"Hope it works for you" is a closing phrase, not support</td>
+</tr>
+<tr>
+<td>"Sorry to hear you're struggling. Have you asked for a referral to a respiratory specialist?"</td>
+<td>A formulaic opener; the suggestion is the content</td>
+</tr>
+<tr>
+<td>"After my polyp surgery I misread the rinse instructions... I went from feeling awful to pure joy. Here is what I learned."</td>
+<td>The emotion is in the poster's own story</td>
+</tr>
+</tbody>
+</table>
+<h2>Providing, Emotional (PES)</h2>
+<table>
+<thead>
+<tr>
+<th>Post</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"I completely understand how overwhelming this feels. It's okay to have bad days. We're all here for you."</td>
+<td>Support addressed to readers, no practical content</td>
+</tr>
+<tr>
+<td>"Sending a big hug. Your concerns are valid - keep pushing, you deserve better care."</td>
+<td>Comfort and encouragement only</td>
+</tr>
+</tbody>
+</table>
+<h2>Providing, Both (PIS + PES)</h2>
+<table>
+<thead>
+<tr>
+<th>Post</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"I really feel for you, I've been there and it's so hard. What helped me was a written action plan. And be kind to yourself."</td>
+<td>Practical content and real support</td>
+</tr>
+<tr>
+<td>A long piece on self-care: "you have survived 100% of your worst days... take time for you, it's ok to ask for help, here is what I do on bad days."</td>
+<td>Encouragement to readers plus coping advice</td>
+</tr>
+</tbody>
+</table>
+<h2>None, COM</h2>
+<table>
+<thead>
+<tr>
+<th>Post</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Had a flare-up last month, now a cold has gone to my chest. Seeing the asthma nurse tomorrow. Sorry, this wasn't really a question!"</td>
+<td>An account of events, no feeling statement</td>
+</tr>
+<tr>
+<td>"Update on sister: she picked up this coughing bug, Dad phoned 111 at 2am, sent to A&amp;E, given steroids."</td>
+<td>Worrying content, but no stated feeling</td>
+</tr>
+<tr>
+<td>"GP put me on another course of steroids, consultant has started azithromycin, review in two months."</td>
+<td>A calm update about the poster's own treatment</td>
+</tr>
+<tr>
+<td>"Thank you to my GP for calling me in for my booster. One jab in each arm today."</td>
+<td>Thanks; own-case facts are not written for others</td>
+</tr>
+<tr>
+<td>"Hello from Glasgow, just diagnosed after 20 years of coughing. Glad to find this site."</td>
+<td>An introduction</td>
+</tr>
+<tr>
+<td>"Still in hospital, could be the weekend before I go home. Fingers crossed, feeling better."</td>
+<td>An update; "fingers crossed" is not a feeling statement</td>
+</tr>
+</tbody>
+</table>
+<h2>None, Ambiguous</h2>
+<table>
+<thead>
+<tr>
+<th>Post</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Sharon 49"</td>
+<td>A fragment; no intent can be read</td>
+</tr>
+</tbody>
+</table><p style="margin-top:18px"><a href="quickref.html" target="_blank">Rules on one page</a> &nbsp;&middot;&nbsp; <a href="guide.html" target="_blank">Full guide</a></p>
 </div></div>
 
 <script>
