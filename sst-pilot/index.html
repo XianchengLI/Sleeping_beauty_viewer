@@ -126,8 +126,8 @@
 <div id="guide"><div class="panel"><button class="close" id="btn-guide-close">Close and start coding</button>
 <p style="color:var(--muted);font-size:14px">The full coding guide. The rules you need while coding are repeated next to the answer options; come here when a case needs more detail or an example.</p>
 <h1>Coding guide: social support type of forum opening posts</h1>
-<p>Version 1 draft (2026-11-24), for confirmation at the calibration meeting. It replaces version 0 and is
-written as signal rules: label a post by the signals it contains, not by what the poster might be feeling
+<p>Version 1 (2026-11-30), as agreed at the calibration meeting of XL, HEW and ADS on the 20 trial posts.
+It replaces version 0 and is written as signal rules: label a post by the signals it contains, not by what the poster might be feeling
 beyond the text. The classifier prompts (version 4) use the same definitions and the same decision
 rules, word for word where possible.</p>
 <h2>1. What you are coding</h2>
@@ -142,19 +142,18 @@ an explicit request for reassurance or encouragement. Conversational closers are
 "Thoughts?", "Anyone else?", "Let me know what you think", "Any questions?", "Have you tried X?" (a
 suggestion).</p>
 <p><strong>Feeling statement.</strong> The poster states their own emotion in the first person: "I feel / I am / I'm" +
-an emotion word (worried, scared, anxious, fed up, frustrated, down, overwhelmed, dreading, terrified,
-desperate), or helplessness ("I can't cope", "at my wit's end", "don't know what else to do", "it's all
+an emotion word, mild or strong (worried, nervous, scared, anxious, fed up, frustrated, down, overwhelmed,
+dreading, terrified, desperate), or helplessness ("I can't cope", "at my wit's end", "don't know what else to do", "it's all
 too much"), or a venting label ("sorry for the rant"). Not feeling statements: bodily states (tired,
 exhausted, breathless, "breathing is exhausting"); worrying content without a stated emotion (an
-account of an A&amp;E visit, a relative's illness); apologies, emojis, hopes and pleasantries ("sorry this
-isn't a question", "fingers crossed", "glad to find this site").</p>
-<p><strong>Strong feeling.</strong> Any one of: a feeling statement with an intensifier or a strong word ("so / really /
-very / absolutely" + emotion word; terrified, desperate, fed up, overwhelmed, dreading); helplessness;
-a venting label; an explicit request for reassurance or encouragement. A single mild emotion word used
-as a lead-in to a question ("worried", "concerned", "puzzled", "shocked", "a bit nervous", "scared to
-try X") is not a strong feeling.</p>
+account of an A&amp;E visit, a relative's illness); words about understanding rather than distress (puzzled,
+confused, surprised, shocked); emotion words that are not a first-person statement ("my other concern
+is...", a one-word title); apologies, emojis, hopes and pleasantries ("sorry this isn't a question",
+"fingers crossed", "glad to find this site").</p>
 <p><strong>Written for others.</strong> The post exists to give readers something: information, tips, resources, or
-experience told so that others can use it; advice or suggestions, including in question form; comfort,
+experience told so that others can use it, including a method shared in answer to someone's question
+("thought I'd share"); information about something outside the poster's own case (a policy, guidance,
+news, how a product or service works), for which no "you" or advice words are needed; advice or suggestions, including in question form; comfort,
 empathy or encouragement addressed to readers; announcements, opinion pieces, warnings, campaigns and
 petitions addressed to the community, by a member or an organisation, even when written with feeling.
 Not written for others: facts about the poster's own case mentioned in a thanks post, an introduction
@@ -167,8 +166,10 @@ or an update.</p>
 <li>Both a request and content for others: remove the question in your mind. If the post still stands as
    a complete contribution and the sharing is about 80% or more of it, <strong>Providing</strong>; if the sharing is
    background leading up to the question, <strong>Seeking</strong>; still undecided, <strong>Seeking</strong>.</li>
-<li>No request and not written for others (an account of the poster's own events, treatments,
-   appointments or news): with a feeling statement, <strong>Seeking</strong>; without one, <strong>None</strong>.</li>
+<li>Seeking needs a request, stated or implied. In a post with no stated request that is not written
+   for others (an account of the poster's own events, treatments, appointments or news), a feeling
+   statement is the implied request: with one, <strong>Seeking</strong>; without one, <strong>None</strong>, even if the events
+   sound worrying.</li>
 <li>Greetings, introductions, thanks, good news, humour and casual talk with no request: <strong>None</strong>.</li>
 </ol>
 <p>Examples: "Had a flare-up last month, now a cold has gone to my chest. Seeing the asthma nurse tomorrow.
@@ -181,16 +182,21 @@ jab in each arm today." None.</p>
 <p>An <strong>informational question</strong> is a question or request whose answer would be facts, advice or others'
 experience. Every "has anyone else ...?" question whose object is a thing or a situation counts: a drug,
 device, test, treatment, service, symptom, diagnosis, or "been in a similar situation". A generic "any
-advice?" counts. A <strong>validation question</strong> has a feeling or state of mind as its object ("Does anyone
+advice?" counts. A question addressed to people who have used or been through something ("Anybody else
+been on this who can give me some encouragement?") counts whatever is asked of them, because their
+answers can be about the thing itself. A <strong>validation question</strong> has a feeling or state of mind as its object ("Does anyone
 else feel exhausted by all this?", "Am I overreacting?").</p>
 <ol>
 <li>Is there an informational question?</li>
-<li>Is there an emotional component: a validation question or a strong feeling?</li>
+<li>Is there an emotional component: a validation question, an explicit request for reassurance or
+   encouragement, or a feeling statement, mild or strong?</li>
 <li>Both yes: <strong>Both</strong>. Informational only: <strong>Informational</strong>. No informational question:
    <strong>Emotional</strong> (including posts with no question at all).</li>
 </ol>
-<p>Examples: "I'm worried about my peak flow dropping - should I increase my preventer?" Informational.
-"Has anyone been on Nucala? ... I'm a bit nervous beginning it all." Informational (mild word).
+<p>Examples: "Puzzled about stepping up my preventer. My other concern is my age. Any suggestions of
+questions to ask the nurse?" Informational (no first-person feeling statement). "Has anyone been on
+Nucala? How have you found it? ... I'm a bit nervous beginning it all." Both (a mild feeling statement
+counts).
 "Anybody else been on this who can give me some encouragement?" Both. "I am so fed up and don't know
 what else to do. Sorry for the rant, but has anyone been in a similar situation?" Both. "Does anyone
 else feel like their life revolves around asthma?" Emotional.</p>
@@ -260,7 +266,7 @@ COM; None + Ambiguous = excluded.</p>
   let posts = [], idx = 0, who = '', store = {};
   const key = () => 'sstcoding_pilot2_' + who;
   const RULES = {
-    Seeking: '<b>Decide in order.</b><ol style="margin:4px 0 0;padding-left:18px"><li><b>Informational question?</b> Facts, advice or others\u2019 experience, including \u201chas anyone else\u2026\u201d about a thing or a situation, and a generic \u201cany advice?\u201d.</li><li><b>Emotional component?</b> A validation question about a feeling (\u201cdoes anyone else feel\u2026\u201d, \u201cam I overreacting\u201d), or a strong feeling: \u201cso / really\u201d + emotion word, \u201ccan\u2019t cope\u201d, \u201cdon\u2019t know what else to do\u201d, \u201crant\u201d, a request for reassurance or encouragement. A single mild word (\u201cworried\u201d, \u201ca bit nervous\u201d) does not count.</li><li>Both = Both. Informational only = Informational. No informational question = Emotional.</li></ol>',
+    Seeking: '<b>Decide in order.</b><ol style="margin:4px 0 0;padding-left:18px"><li><b>Informational question?</b> Facts, advice or others\u2019 experience, including \u201chas anyone else\u2026\u201d about a thing or a situation, and a generic \u201cany advice?\u201d. A question to people who have used something counts, whatever is asked of them.</li><li><b>Emotional component?</b> Any one of: a validation question about a feeling (\u201cdoes anyone else feel\u2026\u201d, \u201cam I overreacting\u201d); a request for reassurance or encouragement; a first-person feeling statement, mild or strong (\u201cI\u2019m a bit nervous\u201d, \u201cI\u2019m so fed up\u201d, \u201ccan\u2019t cope\u201d, \u201crant\u201d). Not: bodily states (exhausted, breathless), \u201cpuzzled\u201d, \u201cmy other concern is\u201d.</li><li>Both = Both. Informational only = Informational. No informational question = Emotional.</li></ol>',
     Providing: '<b>Decide in order.</b><ol style="margin:4px 0 0;padding-left:18px"><li><b>Practical content?</b> Something a reader could learn from or act on, including announcements and campaigns.</li><li><b>Support addressed to readers?</b> Comfort or encouragement as real content. Not: \u201cSorry to hear that\u201d, \u201cHope this helps\u201d, \u201cBest wishes\u201d, \u201cKeep well\u201d, or emotion in the poster\u2019s own story.</li><li>Both = Both. Practical only = Informational. No practical content = Emotional.</li></ol>'
   };
   const DESC = {
