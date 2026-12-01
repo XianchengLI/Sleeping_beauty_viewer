@@ -83,9 +83,7 @@
   </nav>
   <article id="thread"></article>
   <aside>
-    <div class="rules"><b>Code what the poster is trying to do</b>, not how good the post is. Decide the primary purpose first, then the type. Examples for every label are under <b>Examples</b> in the header.</div>
     <form id="form" onsubmit="return false">
-      <div class="rules" style="background:#eef6ef;border-color:#cfe5d3"><b>How to use this page.</b> Choose the options that fit the post; the rules next to them are all you need. Add a note whenever you are unsure. Everything saves as you go. When all posts are green, press <b>Export CSV</b> in the header and send the file.</div>
       <fieldset>
         <legend>Step 1. Primary intent</legend>
         <label class="opt"><input type="radio" name="intent" value="Seeking"><span><b>Seeking.</b> <span class="d">Wants to obtain something from others: information, advice, experiences, comfort.</span></span></label>
@@ -95,14 +93,12 @@
       </fieldset>
       <fieldset id="fs-type" hidden>
         <legend>Step 2. Type of support <span id="type-who"></span></legend>
-        <div class="rules" id="type-rules"></div>
         <label class="opt"><input type="radio" name="type" value="Informational"><span><b>Informational.</b> <span class="d" id="d-info"></span></span></label>
         <label class="opt"><input type="radio" name="type" value="Emotional"><span><b>Emotional.</b> <span class="d" id="d-emo"></span></span></label>
-        <label class="opt"><input type="radio" name="type" value="Both"><span><b>Both.</b> <span class="d">Only when both elements are substantive parts of the post, not a brief worry or a polite phrase.</span></span></label>
+        <label class="opt"><input type="radio" name="type" value="Both"><span><b>Both.</b> <span class="d" id="d-both"></span></span></label>
       </fieldset>
       <fieldset id="fs-none" hidden>
         <legend>Step 3. Check before confirming None</legend>
-        <div class="rules">Go back to Step 1 if the post contains a request, is written for others, or is an account of the poster's own events with a first-person feeling statement. Otherwise choose below.</div>
         <div class="d" style="margin:6px 8px 0;font-size:14px;color:var(--muted)">Confirmed None is recorded as <b>COM</b> (companionship): greeting, introduction, thanks, update, good news, casual talk, or an account of events without a feeling statement. If a post cannot be read at all, say so in the notes.</div>
       </fieldset>
       <fieldset id="fs-secondary" hidden>
@@ -334,13 +330,15 @@
   const $ = (s) => document.querySelector(s);
   let posts = [], idx = 0, who = '', store = {};
   const key = () => 'sstcoding_v1_' + who;
-  const RULES = {
-    Seeking: '<b>Decide in order.</b><ol style="margin:4px 0 0;padding-left:18px"><li><b>Informational question?</b> Facts, advice or others\u2019 experience, including \u201chas anyone else\u2026\u201d about a thing or a situation, and a generic \u201cany advice?\u201d. A question to people who have used something counts, whatever is asked of them.</li><li><b>Emotional component?</b> Any one of: a validation question about a feeling (\u201cdoes anyone else feel\u2026\u201d, \u201cam I overreacting\u201d); a request for reassurance or encouragement; a first-person feeling statement, mild or strong (\u201cI\u2019m a bit nervous\u201d, \u201cI\u2019m so fed up\u201d, \u201ccan\u2019t cope\u201d, \u201crant\u201d). Not: bodily states (exhausted, breathless), \u201cpuzzled\u201d, \u201cmy other concern is\u201d.</li><li>Both = Both. Informational only = Informational. No informational question = Emotional.</li></ol>',
-    Providing: '<b>Decide in order.</b><ol style="margin:4px 0 0;padding-left:18px"><li><b>Practical content?</b> Something a reader could learn from or act on, including announcements, campaigns and petitions.</li><li><b>Support addressed to readers?</b> Comfort or encouragement as real content. Not: \u201cSorry to hear that\u201d, \u201cHope this helps\u201d, \u201cBest wishes\u201d, \u201cKeep well\u201d, or emotion in the poster\u2019s own story.</li><li>Both = Both. Practical only = Informational. No practical content = Emotional.</li></ol>'
-  };
   const DESC = {
-    Seeking: { who: '(what does the poster need?)', info: 'Facts, advice, practical guidance, others’ experiences to learn from. Would a factual answer satisfy the need?', emo: 'Comfort, reassurance, validation, understanding. Would empathy or “you’re not alone” satisfy the primary need?' },
-    Providing: { who: '(what is the poster offering?)', info: 'Facts, tips, resources, experience shared to inform, suggestions in question form. Does it help someone know or do something?', emo: 'Comfort, empathy, encouragement, validation as the main content, not a polite opener or closer.' }
+    Seeking: { who: '(what does the poster ask for?)',
+      info: 'An informational question (facts, advice, others\u2019 experience, \u201chas anyone been on X\u201d, \u201cany advice?\u201d) and no emotional component.',
+      emo: 'No informational question: only a question about a feeling (\u201cdoes anyone else feel\u2026\u201d, \u201cam I overreacting\u201d), a request for reassurance, or a feeling statement.',
+      both: 'An informational question plus any emotional component: a question about a feeling, a request for reassurance or encouragement, or a first-person feeling statement, mild or strong (\u201cI\u2019m a bit nervous\u201d, \u201cso fed up\u201d, \u201ccan\u2019t cope\u201d). Not: bodily states (exhausted, breathless), \u201cpuzzled\u201d, \u201cmy other concern is\u201d.' },
+    Providing: { who: '(what is the poster offering?)',
+      info: 'Practical content a reader could learn from or act on, including announcements, campaigns and petitions, and no support addressed to readers.',
+      emo: 'Comfort or encouragement addressed to readers, with no practical content.',
+      both: 'Practical content plus real support addressed to readers. Not: \u201cSorry to hear that\u201d, \u201cHope this helps\u201d, \u201cBest wishes\u201d, \u201cKeep well\u201d, or emotion in the poster\u2019s own story.' }
   };
 
   function load() { try { store = JSON.parse(localStorage.getItem(key()) || '{}'); } catch (e) { store = {}; } }
@@ -377,7 +375,7 @@
     const sp = it === 'Seeking' || it === 'Providing';
     $('#fs-type').hidden = !sp; $('#fs-none').hidden = it !== 'None'; $('#fs-secondary').hidden = !sp;
     if (sp) {
-      $('#type-who').textContent = DESC[it].who; $('#type-rules').innerHTML = RULES[it]; $('#d-info').textContent = DESC[it].info; $('#d-emo').textContent = DESC[it].emo;
+      $('#type-who').textContent = DESC[it].who; $('#d-both').textContent = DESC[it].both; $('#d-info').textContent = DESC[it].info; $('#d-emo').textContent = DESC[it].emo;
       $('#sec-label').innerHTML = '<b>' + (it === 'Seeking' ? 'Providing' : 'Seeking') + ' is also substantively present.</b>';
     }
   }
