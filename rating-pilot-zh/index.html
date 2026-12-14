@@ -41,6 +41,7 @@
   .opt input { margin-top:5px; }
   .opt .d { color:var(--muted); font-size:14px; }
   textarea { width:100%; font:inherit; border:1px solid var(--line); border-radius:8px; padding:8px; min-height:60px; }
+  .note { font-size:14px; color:var(--muted); margin:4px 8px 6px; }
   .rules { font-size:14px; color:var(--muted); background:#fbf8f1; border:1px solid #efe3c6; border-radius:8px; padding:10px 12px; margin:0 0 16px; }
   .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
   details { margin-top:14px; font-size:14px; color:var(--muted); }
@@ -76,23 +77,26 @@
   </nav>
   <article id="thread"></article>
   <aside>
-    <div class="rules"><b>Rate the thread as a whole</b> (opening post plus the replies shown), as if a community member came across it today. Judge the content, not the writing or the length. Judge as of today, not the posting date.</div>
+    <div class="rules"><b>Rate the thread as a whole</b> (title, opening post and the replies shown), as if a member of that community came across it today. Judge the content, not the writing, the length or the number of replies. <b>Use only what is on the page:</b> do not look anything up and do not search for the thread.</div>
     <form id="form" onsubmit="return false">
       <fieldset>
-        <legend>1. Is the topic still of interest to community members today?</legend>
+        <legend>1. Is the main question or purpose of this thread still relevant to community members today?</legend>
+        <div class="note">Answer no only when it depends on a policy, an event or circumstances that no longer apply. A thread is not a no just because it is old or mentions COVID-19. Answer this separately from usefulness: a thread can be yes here and 0 below.</div>
         <label class="opt"><input type="radio" name="interest" value="yes"> yes</label>
         <label class="opt"><input type="radio" name="interest" value="no"> no</label>
       </fieldset>
       <fieldset>
         <legend>2. Would this thread be useful to a community member reading it today?</legend>
-        <label class="opt"><input type="radio" name="usefulness" value="0"><span><b>0 Not useful.</b> <span class="d">Nothing another reader could take away: a congratulation, venting, a one-off personal situation with no general point, or content that has become outdated.</span></span></label>
-        <label class="opt"><input type="radio" name="usefulness" value="1"><span><b>1 Marginally useful.</b> <span class="d">The question or experience is one other members also meet, but the thread gives little beyond that: answers thin or unresolved, or the takeaway only fits someone in nearly the same situation. A long thread of personal experiences with only scattered takeaways is a 1.</span></span></label>
-        <label class="opt"><input type="radio" name="usefulness" value="2"><span><b>2 Useful.</b> <span class="d">A reader with a related question would find a usable answer, practical knowledge or a relevant experience that still holds today. A short thread that fully answers a narrow question, with an answer still valid, is a 2.</span></span></label>
-        <label class="opt"><input type="radio" name="usefulness" value="3"><span><b>3 Very useful.</b> <span class="d">A reader could be pointed to this thread as a reference on its topic.</span></span></label>
-        <div class="d" style="margin:6px 8px 0;font-size:14px;color:var(--muted)">Lower the score by one level for advice that is clearly outdated or possibly unsafe today; score 0 if that advice is the main content. Do not lower it when another reply corrects it, when it is framed as not being advice, or when it is a dated side remark in a thread whose main content still holds.</div>
+        <div class="note">First say to yourself, in one sentence, what the thread's main question or purpose is. Then take steps A to E in order.</div>
+        <label class="opt"><input type="radio" name="usefulness" value="0"><span><b>0 &middot; A. Is there anything a reader today could take away?</b> <span class="d">If not, score 0: sympathy, encouragement or venting only; a personal update with no general point; a question that nobody answers; or content that no longer applies at all. In a dated thread, set aside what is obsolete and go on only if what remains is a takeaway in its own right. A passing general tip is not enough.</span></span></label>
+        <label class="opt"><input type="radio" name="usefulness" value="1"><span><b>1 &middot; B. Is the takeaway limited?</b> <span class="d">Score 1 when members share similar experiences without a clear conclusion, when the advice is general (for example "see your GP"), or when the replies give scattered facts and side tips that leave the main question open.</span></span></label>
+        <label class="opt"><input type="radio" name="usefulness" value="2"><span><b>2 &middot; C. Is there a definite answer?</b> <span class="d">Score 2 only if you can complete this sentence and point to the passage that supports it: "After reading this thread, another member with a similar concern can do X, or understands Y." All three must hold: (1) it answers the main question, or a central part of it; (2) it still applies today, and the reader does not have to supply missing reasoning; (3) the other replies do not contradict it or leave it in doubt. Members reporting different experiences is not a contradiction. A short answer can qualify. The original poster does not need to report back: judge for the next reader.</span></span></label>
+        <label class="opt"><input type="radio" name="usefulness" value="3"><span><b>3 &middot; D. Is it a reference?</b> <span class="d">Score 3 only if the thread also works as a reference on its subject that you could point another member to: an organised account of several aspects of the topic, or one developed explanation or practical guide. Length, the number of replies or several suggestions are not enough.</span></span></label>
+        <div class="note"><b>E. Check once for outdated or unsafe advice.</b> If someone recommends something that is clearly outdated or possibly unsafe by today's standards and nobody corrects it, lower the score by one level; if that advice is the thread's main content, score 0. Do not lower the score for a questionable reply that another reply corrects (tick question 3 instead), for a personal account that is not offered as advice, or for a dated side remark. If you cannot tell whether a claim is correct, do not lower the score, do not count that claim towards a 2 or a 3, and say so in the comment.</div>
+        <div class="note"><b>When the content does not clearly support the higher of two scores, give the lower one.</b></div>
       </fieldset>
       <fieldset>
-        <legend>3. Optional: a questionable piece of advice that another reply corrects?</legend>
+        <legend>3. Optional: a questionable piece of advice that another reply, or the same member later, clearly corrects?</legend>
         <label class="opt"><input type="checkbox" name="corrected_advice" value="yes"> yes, I noticed one</label>
       </fieldset>
       <fieldset>
@@ -100,7 +104,7 @@
         <label class="opt"><input type="checkbox" name="seen_before" value="yes"> yes, I have seen it before</label>
       </fieldset>
       <fieldset>
-        <legend>5. Comment (optional)</legend>
+        <legend>5. Comment (optional): an unclear main question, a score you hesitated over, a claim you could not judge</legend>
         <textarea name="comment"></textarea>
       </fieldset>
       <div class="actions">
