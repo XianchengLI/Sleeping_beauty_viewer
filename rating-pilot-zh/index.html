@@ -77,7 +77,7 @@
   </nav>
   <article id="thread"></article>
   <aside>
-    <div class="rules"><b>Rate the thread as a whole</b> (title, opening post and the replies shown), as if a member of that community came across it today. Judge the content, not the writing, the length or the number of replies. <b>Use only what is on the page:</b> do not look anything up and do not search for the thread.</div>
+    <div class="rules"><b>Rate the thread as a whole</b> (title, opening post and the replies shown). Judge the content, not the writing, the length or the number of replies. <b>Use only what is on the page:</b> do not look anything up and do not search for the thread.</div>
     <form id="form" onsubmit="return false">
       <fieldset>
         <legend>1. Is the main question or purpose of this thread still relevant to community members today?</legend>
@@ -86,26 +86,14 @@
         <label class="opt"><input type="radio" name="interest" value="no"> no</label>
       </fieldset>
       <fieldset>
-        <legend>2. Would this thread be useful to a community member reading it today?</legend>
-        <div class="note">First say to yourself, in one sentence, what the thread's main question or purpose is. Then take steps A to E in order.</div>
-        <label class="opt"><input type="radio" name="usefulness" value="0"><span><b>0 &middot; A. Is there anything a reader today could take away?</b> <span class="d">If not, score 0: sympathy, encouragement or venting only; a personal update with no general point; a question that nobody answers; or content that no longer applies at all. In a dated thread, set aside what is obsolete and go on only if what remains is a takeaway in its own right. A passing general tip is not enough.</span></span></label>
+        <legend>2. Would this thread be useful to a community member who has the same question or concern?</legend>
+        <div class="note"><b>Judge the thread in its own time:</b> take the rules, services and guidance it refers to as they were when it was written. Whether the topic is still relevant today is question 1 and does not change this score.</div>
+        <div class="note">First say to yourself, in one sentence, what the thread's main question or purpose is. Then take steps A to D in order.</div>
+        <label class="opt"><input type="radio" name="usefulness" value="0"><span><b>0 &middot; A. Is there anything a reader could take away?</b> <span class="d">If not, score 0: sympathy, encouragement or venting only; a personal update with no general point; or a question that nobody answers.</span></span></label>
         <label class="opt"><input type="radio" name="usefulness" value="1"><span><b>1 &middot; B. Is the takeaway limited?</b> <span class="d">Score 1 when members share similar experiences without a clear conclusion, when the advice is general (for example "see your GP"), or when the replies give scattered facts and side tips that leave the main question open.</span></span></label>
-        <label class="opt"><input type="radio" name="usefulness" value="2"><span><b>2 &middot; C. Is there a definite answer?</b> <span class="d">Score 2 only if you can complete this sentence and point to the passage that supports it: "After reading this thread, another member with a similar concern can do X, or understands Y." All three must hold: (1) it answers the main question, or a central part of it; (2) it still applies today, and the reader does not have to supply missing reasoning; (3) the other replies do not contradict it or leave it in doubt. Members reporting different experiences is not a contradiction. A short answer can qualify. The original poster does not need to report back: judge for the next reader.</span></span></label>
+        <label class="opt"><input type="radio" name="usefulness" value="2"><span><b>2 &middot; C. Is there a definite answer?</b> <span class="d">Score 2 only if you can complete this sentence and point to the passage that supports it: "After reading this thread, another member with a similar concern can do X, or understands Y." All three must hold: (1) it answers the main question, or a central part of it; (2) the reader does not have to supply missing reasoning; (3) the other replies do not contradict it or leave it in doubt. Members reporting different experiences is not a contradiction. A short answer can qualify. The original poster does not need to report back: judge for the next reader.</span></span></label>
         <label class="opt"><input type="radio" name="usefulness" value="3"><span><b>3 &middot; D. Is it a reference?</b> <span class="d">Score 3 only if the thread also works as a reference on its subject that you could point another member to: an organised account of several aspects of the topic, or one developed explanation or practical guide. Length, the number of replies or several suggestions are not enough.</span></span></label>
-        <div class="note"><b>E. Check once for outdated or unsafe advice.</b> If someone recommends something that is clearly outdated or possibly unsafe by today's standards and nobody corrects it, lower the score by one level; if that advice is the thread's main content, score 0. Do not lower the score for a questionable reply that another reply corrects (tick question 3 instead), for a personal account that is not offered as advice, or for a dated side remark. If you cannot tell whether a claim is correct, do not lower the score, do not count that claim towards a 2 or a 3, and say so in the comment.</div>
         <div class="note"><b>When the content does not clearly support the higher of two scores, give the lower one.</b></div>
-      </fieldset>
-      <fieldset>
-        <legend>3. Optional: a questionable piece of advice that another reply, or the same member later, clearly corrects?</legend>
-        <label class="opt"><input type="checkbox" name="corrected_advice" value="yes"> yes, I noticed one</label>
-      </fieldset>
-      <fieldset>
-        <legend>4. Optional: you recognise this thread from earlier work?</legend>
-        <label class="opt"><input type="checkbox" name="seen_before" value="yes"> yes, I have seen it before</label>
-      </fieldset>
-      <fieldset>
-        <legend>5. Comment (optional): an unclear main question, a score you hesitated over, a claim you could not judge</legend>
-        <textarea name="comment"></textarea>
       </fieldset>
       <div class="actions">
         <button id="btn-prev">Previous</button>
@@ -115,7 +103,7 @@
     </form>
     <details id="help">
       <summary>How to use this page</summary>
-      <p><b>The rating criteria are the ones shown next to each answer above.</b> Questions 1 and 2 are required; 3 and 4 are optional and only need a tick when they apply.</p>
+      <p><b>The rating criteria are the ones shown next to each answer above.</b> Both questions are required.</p>
       <p><b>Saving.</b> Every answer is saved automatically in this browser on this computer, and survives closing the page or restarting the computer. It does not carry over to another computer, another browser, or a private window, and it is lost if you clear the browser's site data. To continue elsewhere, press "Export CSV" here and "Import CSV" there. Exporting part-way is also a good backup.</p>
       <p><b>Finishing.</b> When all 12 show green, press "Export CSV" and send the file back.</p>
     </details>
@@ -167,9 +155,6 @@
     const s = store[t.id] || {};
     if (s.interest) f.interest.value = s.interest;
     if (s.usefulness !== undefined && s.usefulness !== '') f.usefulness.value = s.usefulness;
-    f.corrected_advice.checked = s.corrected_advice === 'yes';
-    f.seen_before.checked = s.seen_before === 'yes';
-    f.comment.value = s.comment || '';
     $('#saved').textContent = '';
     $('#btn-prev').disabled = idx === 0;
     $('#btn-next').textContent = idx === threads.length - 1 ? 'Save' : 'Save and next';
@@ -180,16 +165,16 @@
 
   function read() {
     const f = $('#form');
-    return { interest: f.interest.value, usefulness: f.usefulness.value, corrected_advice: f.corrected_advice.checked ? 'yes' : '', seen_before: f.seen_before.checked ? 'yes' : '', comment: f.comment.value.trim() };
+    return { interest: f.interest.value, usefulness: f.usefulness.value };
   }
   function complete(r) { return !!(r.interest && r.usefulness !== '' && r.usefulness !== undefined); }
 
   function save(silent) {
     const r = read(), t = threads[idx];
-    if (!r.interest && r.usefulness === '' && !r.seen_before && !r.comment && !r.corrected_advice) return true;
+    if (!r.interest && r.usefulness === '') return true;
     store[t.id] = r; persist();
     document.querySelectorAll('#navgrid button')[idx].classList.toggle('done', complete(r));
-    if (!silent) $('#saved').textContent = complete(r) ? 'Saved.' : 'Saved (incomplete: questions 1 and 2 are required).';
+    if (!silent) $('#saved').textContent = complete(r) ? 'Saved.' : 'Saved (incomplete: both questions are required).';
     progress();
     return complete(r);
   }
@@ -212,8 +197,8 @@
   function exportCsv() {
     save(true);
     const q = (s) => '"' + String(s || '').replace(/"/g, '""') + '"';
-    const rows = ['rid,interest,usefulness,corrected_advice,seen_before,comment'];
-    threads.forEach(t => { const r = store[t.id] || {}; rows.push([t.id, r.interest || '', r.usefulness === undefined ? '' : r.usefulness, r.corrected_advice || '', r.seen_before || '', q(r.comment)].join(',')); });
+    const rows = ['rid,interest,usefulness'];
+    threads.forEach(t => { const r = store[t.id] || {}; rows.push([t.id, r.interest || '', r.usefulness === undefined ? '' : r.usefulness].join(',')); });
     const missing = threads.filter(t => !store[t.id] || !complete(store[t.id])).length;
     const blob = new Blob([rows.join('\n') + '\n'], { type: 'text/csv' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `rating_pilot_${who}.csv`; a.click();
@@ -250,7 +235,7 @@
       rows.forEach(r => {
         const id = (r[ix('rid')] || '').trim();
         if (!threads.some(t => t.id === id)) return;
-        store[id] = { interest: (r[ix('interest')] || '').trim(), usefulness: (r[ix('usefulness')] || '').trim(), corrected_advice: (r[ix('corrected_advice')] || '').trim(), seen_before: (r[ix('seen_before')] || '').trim(), comment: (r[ix('comment')] || '').trim() };
+        store[id] = { interest: (r[ix('interest')] || '').trim(), usefulness: (r[ix('usefulness')] || '').trim() };
         n++;
       });
       persist(); buildNav(); show();
